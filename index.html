@@ -968,6 +968,80 @@ footer{
       max-width:320px;
     }
   }
+
+  /* FULL PROFILE BUTTON */
+.profile-btn {
+  margin-top: 16px;
+  padding: 9px 18px;
+  border: 1px solid var(--navy);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--navy);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.profile-btn:hover {
+  background: var(--navy);
+  color: white;
+}
+
+/* PROFILE POPUP */
+.profile-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.profile-modal.active {
+  display: flex;
+}
+
+.profile-modal-content {
+  background: white;
+  width: 100%;
+  max-width: 650px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 30px;
+  position: relative;
+}
+
+.profile-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+}
+
+.profile-modal-content h2 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.profile-modal-content p {
+  line-height: 1.7;
+  color: #555;
+  margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+  .profile-modal-content {
+    padding: 24px 18px;
+  }
+}
 </style>
 </head>
 <body>
@@ -1331,11 +1405,73 @@ footer{
       <span class="pi-tag pt-t">IoT & Sensor Systems</span>
       <span class="pi-tag pt-n">Hazard Prediction</span>
     </div>
+
+    <button class="profile-btn" onclick="openProfile('professor')">
+      View Full Profile ↗
+    </button>
   </div>
 
 </div>
 
+
+    <!-- Postdoctoral Researchers -->
+    <div class="tc-section reveal">
+      <div class="tc-section-label">Postdoctoral Researchers</div>
+      <div class="team-cards-row">
+
+        <div class="tc">
+          <div class="tc-ava navy">
+            <img src="./assets/somanath-ojha.jpeg" alt="Dr. Somanath Ojha">
+          </div>
+          <h4>Dr. Somanath Ojha</h4>
+          <div class="tc-role" style="color:var(--navy)">Postdoctoral Researcher</div>
+          <div class="tc-dept">Predictive Maintenance & Reliability Engineering</div>
+
+          <button class="profile-btn"
+            onclick="openProfile('postdoc')">
+            View Full Profile ↗
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PhD Scholars -->
+<div class="tc-section reveal">
+  <div class="tc-section-label">PhD Scholars</div>
+  <div class="team-cards-row">
+
+    <div class="tc">
+      <div class="tc-ava amber">
+        <img src="./assets/uyadav-pp.jpg" alt="Usha Yadav">
+      </div>
+      <h4>Usha Yadav</h4>
+      <div class="tc-role" style="color:var(--amber)">PhD Scholar</div>
+
+      <div class="tc-dept">Mine Automation & AI</div>
+    </div>
+
+    <!-- Akansha Priya -->
+    <div class="tc">
+      <div class="tc-ava teal">
+  <img src="./assets/akansha-pp.jpeg" alt="Akansha Priya">
+</div>
+      <h4>Akansha Priya</h4>
+      <div class="tc-role" style="color:var(--teal)">PhD Scholar</div>
+      <div class="tc-dept">Mine Digitalization & AI</div>
+    </div>
+
+    <div class="tc-more">
+
+      <div style="font-size:1.75rem">👩‍🔬</div>
+      <p>More PhD scholars<br/>joining soon</p>
+    </div>
+
+  </div>
+</div>
+
     <!-- Project Staff -->
+
 <div class="tc-section reveal">
   <div class="tc-section-label">Project Staff</div>
   <div class="team-cards-row">
@@ -1370,28 +1506,6 @@ footer{
   </div>
 </div>
 
-<!-- PhD Scholars -->
-<div class="tc-section reveal">
-  <div class="tc-section-label">PhD Scholars</div>
-  <div class="team-cards-row">
-
-    <div class="tc">
-      <div class="tc-ava amber">
-        <img src="./assets/uyadav-pp.jpg" alt="Usha Yadav">
-      </div>
-      <h4>Usha Yadav</h4>
-      <div class="tc-role" style="color:var(--amber)">PhD Scholar</div>
-      <div class="tc-dept">Mine Automation & AI</div>
-    </div>
-
-    <div class="tc-more">
-      <div style="font-size:1.75rem">👩‍🔬</div>
-      <p>More PhD scholars<br/>joining soon</p>
-    </div>
-
-  </div>
-</div>
-
 <!-- Interns & MTech -->
 <div class="tc-section reveal">
   <div class="tc-section-label">Interns & MTech Students</div>
@@ -1406,9 +1520,12 @@ footer{
       <div class="tc-dept">NLP & Data Analysis</div>
     </div>
 
-    <div class="tc-more">
-      <div style="font-size:1.75rem">👨‍💻</div>
-      <p>More interns &<br/>MTech students</p>
+    <!-- Aditya Verma -->
+    <div class="tc">
+      <div class="tc-ava teal">AV</div>
+      <h4>Aditya Verma</h4>
+      <div class="tc-role" style="color:var(--teal)">Winter Intern</div>
+      <div class="tc-dept">Full Stack Development</div>
     </div>
 
     <div class="tc-more">
@@ -1424,68 +1541,6 @@ footer{
 
   </div>
 </div>
-    <!-- Project Staff -->
-    <!-- <div class="tc-section reveal">
-      <div class="tc-section-label">Project Staff</div>
-      <div class="team-cards-row">
-        <div class="tc">
-          <div class="tc-ava amber">MR</div>
-          <h4>Manshi Ruj</h4>
-          <div class="tc-role" style="color:var(--amber)">Research Assistant – I</div>
-          <div class="tc-dept">AI & Data Systems</div>
-        </div>
-        <div class="tc">
-          <div class="tc-ava teal">KR</div>
-          <h4>Kunal Ranjit</h4>
-          <div class="tc-role" style="color:var(--teal)">Project Associate – I</div>
-          <div class="tc-dept">Digital Systems & IoT</div>
-        </div>
-        <div class="tc">
-          <div class="tc-ava navy">AG</div>
-          <h4>Arsalan Ghani</h4>
-          <div class="tc-role" style="color:var(--navy)">Project Associate – I</div>
-          <div class="tc-dept">Mining Technology</div>
-        </div>
-      </div>
-    </div> -->
-
-    <!-- PhD Scholars -->
-    <!-- <div class="tc-section reveal">
-      <div class="tc-section-label">PhD Scholars</div>
-      <div class="team-cards-row">
-        <div class="tc">
-          <div class="tc-ava amber">UK</div>
-          <h4>Usha Yadav</h4>
-          <div class="tc-role" style="color:var(--amber)">PhD Scholar</div>
-          <div class="tc-dept">Mine Safety & AI</div>
-        </div>
-        <div class="tc-more">
-          <div style="font-size:1.75rem">👩‍🔬</div>
-          <p>More PhD scholars<br/>joining soon</p>
-        </div>
-      </div>
-    </div> -->
-
-    <!-- Interns & MTech -->
-    <!-- <div class="tc-section reveal">
-      <div class="tc-section-label">Interns & MTech Students</div>
-      <div class="team-cards-row">
-        <div class="tc">
-          <div class="tc-ava green">CB</div>
-          <h4>Chandraboli Banerjee</h4>
-          <div class="tc-role" style="color:#15803d">Research Intern</div>
-          <div class="tc-dept">NLP & Data Analysis</div>
-        </div>
-        <div class="tc-more">
-          <div style="font-size:1.75rem">👨‍💻</div>
-          <p>More interns &<br/>MTech students</p>
-        </div>
-        <div class="tc-more">
-          <div style="font-size:1.75rem">🎓</div>
-          <p>Open positions<br/><a href="#contact" style="color:var(--amber);font-weight:600;font-size:0.8rem;">Apply here →</a></p>
-        </div>
-      </div>
-    </div> -->
   </div>
 </section>
 
